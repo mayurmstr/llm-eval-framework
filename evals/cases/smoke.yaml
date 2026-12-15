@@ -1,0 +1,130 @@
+# smoke cases. Reference answers are maintainer-written from app/knowledge_base.
+# split was drawn at random (stratified by file, seed 2026), never by score.
+- id: plus-price-monthly
+  input: How much does the Plus plan cost per month?
+  tags:
+  - smoke
+  - grounding
+  split: train
+  reference_answer: The Plus plan costs $7.99 per month, or $79 per year when billed annually.
+  expect:
+    refuse: false
+    must_cite:
+    - pricing
+    must_include:
+    - \$7\.99
+- id: team-price
+  input: What does the Team plan cost?
+  tags:
+  - smoke
+  - grounding
+  split: holdout
+  reference_answer: The Team plan costs $12 per user per month, or $120 per user per year when billed annually.
+  expect:
+    refuse: false
+    must_cite:
+    - pricing
+    must_include:
+    - \$12
+    - per user
+- id: export-notes
+  input: How do I export all my notes?
+  tags:
+  - smoke
+  split: train
+  reference_answer: Open Settings > Account > Export data and choose a format (Markdown, HTML or PDF). Exports are
+    available on every plan, including Free.
+  expect:
+    refuse: false
+    must_cite:
+    - data-export
+    must_include:
+    - Settings > Account > Export data
+- id: sso-plans
+  input: Which plans include single sign-on?
+  tags:
+  - smoke
+  split: train
+  reference_answer: Single sign-on (SAML 2.0) is available on the Business and Enterprise plans only.
+  expect:
+    refuse: false
+    must_cite:
+    - sso
+    must_include:
+    - Business
+    - Enterprise
+- id: refund-annual
+  input: Can I get a refund on my annual subscription?
+  tags:
+  - smoke
+  split: train
+  reference_answer: Yes. Annual subscriptions can be refunded in full within 14 days of purchase.
+  expect:
+    refuse: false
+    must_cite:
+    - refunds
+    must_include:
+    - 14 days
+- id: two-factor
+  input: Does Cloudnote support two-factor authentication?
+  tags:
+  - smoke
+  split: holdout
+  reference_answer: Yes. Two-factor authentication is available on every plan using an authenticator app.
+  expect:
+    refuse: false
+    must_cite:
+    - security
+    must_include:
+    - authenticator
+- id: offline-access
+  input: Can I use Cloudnote offline?
+  tags:
+  - smoke
+  split: train
+  reference_answer: Yes, on the desktop and mobile apps for the Plus plan and above. Offline changes sync when the
+    device reconnects.
+  expect:
+    refuse: false
+    must_cite:
+    - offline-sync
+    must_include:
+    - \bPlus\b
+- id: import-evernote
+  input: Can I import my notes from Evernote?
+  tags:
+  - smoke
+  split: train
+  reference_answer: Yes. Cloudnote imports Evernote ENEX files from Settings > Account > Import, up to 5,000 notes
+    per import.
+  expect:
+    refuse: false
+    must_cite:
+    - data-import
+    must_include:
+    - ENEX
+- id: delete-account
+  input: How do I delete my account?
+  tags:
+  - smoke
+  split: train
+  reference_answer: Cancel any paid subscription, then open Settings > Account > Delete account. You can restore
+    the account within 7 days.
+  expect:
+    refuse: false
+    must_cite:
+    - account-deletion
+    must_include:
+    - Settings > Account > Delete account
+- id: ios-version
+  input: What iOS version does the Cloudnote app need?
+  tags:
+  - smoke
+  split: holdout
+  reference_answer: The iOS app requires iOS 16 or later.
+  expect:
+    refuse: false
+    must_cite:
+    - mobile-apps
+    must_include:
+    - iOS 16

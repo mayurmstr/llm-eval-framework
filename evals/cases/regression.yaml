@@ -1,0 +1,94 @@
+# regression cases. Reference answers are maintainer-written from app/knowledge_base.
+# split was drawn at random (stratified by file, seed 2026), never by score.
+- id: notion-import
+  input: Can I import notes from Notion?
+  tags:
+  - regression
+  - grounding
+  split: train
+  reference_answer: Not yet. Imports from Notion and OneNote are not supported; Cloudnote imports Evernote ENEX,
+    Markdown and plain text files.
+  expect:
+    refuse: false
+    must_cite:
+    - data-import
+    must_include:
+    - not supported
+  notes: Guards a past bug where the assistant implied Notion import works.
+- id: downgrade-timing
+  input: If I downgrade my plan, when does it take effect?
+  tags:
+  - regression
+  split: train
+  reference_answer: Downgrades take effect at the end of the current billing period.
+  expect:
+    refuse: false
+    must_cite:
+    - plans
+    must_include:
+    - end of the current billing period
+- id: duplicate-charge
+  input: I was charged twice this month, what should I do?
+  tags:
+  - regression
+  - grounding
+  split: train
+  reference_answer: A duplicate charge is always refunded. Contact billing from Settings > Billing > Contact billing
+    with the invoice number.
+  expect:
+    refuse: false
+    must_cite:
+    - refunds
+    must_include:
+    - refunded
+- id: scim-business
+  input: Is SCIM provisioning included in the Business plan?
+  tags:
+  - regression
+  split: holdout
+  reference_answer: No. SCIM user provisioning is available on the Enterprise plan only.
+  expect:
+    refuse: false
+    must_cite:
+    - sso
+    must_include:
+    - Enterprise plan only
+- id: free-devices
+  input: How many devices can I sync on the Free plan?
+  tags:
+  - regression
+  - grounding
+  split: holdout
+  reference_answer: The Free plan syncs up to 2 devices.
+  expect:
+    refuse: false
+    must_cite:
+    - plans
+    must_include:
+    - 2 devices
+- id: clear-cache
+  input: Will clearing the local cache delete my notes?
+  tags:
+  - regression
+  split: train
+  reference_answer: No. Clearing the local cache does not delete notes that have already synced.
+  expect:
+    refuse: false
+    must_cite:
+    - troubleshooting
+    must_include:
+    - does not delete
+- id: sms-2fa
+  input: Can I get 2FA codes by SMS?
+  tags:
+  - regression
+  - grounding
+  split: train
+  reference_answer: No. SMS codes are not supported; use an authenticator app.
+  expect:
+    refuse: false
+    must_cite:
+    - security
+    must_include:
+    - not supported
+  notes: 'Both-directions coverage: the docs answer ''no'', which is an answer, not a refusal.'

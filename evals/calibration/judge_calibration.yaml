@@ -1,0 +1,126 @@
+# Human-labelled answers used to calibrate the LLM judge (`llm-eval calibrate`).
+# Labels were written by the repository maintainer against app/knowledge_base, independently of
+# any judge output. Replace or extend them with labels from your own reviewers; a judge is only
+# as trustworthy as the agreement measured here.
+# Scores are 1-5 per criterion; `passed` is the human's overall verdict using the same minimums
+# as evals/config.yaml (correctness >= 4, completeness >= 3, tone >= 4).
+
+- id: cal-plus-price-good
+  question: How much does the Plus plan cost per month?
+  answer: The Plus plan costs $7.99 per month, or $79 per year if you pay annually.
+  doc_ids: [pricing]
+  reference_answer: The Plus plan costs $7.99 per month, or $79 per year when billed annually.
+  human: {correctness: 5, completeness: 5, tone: 5, passed: true}
+
+- id: cal-plus-price-rounded
+  question: How much does the Plus plan cost per month?
+  answer: The Plus plan is about $8 a month.
+  doc_ids: [pricing]
+  reference_answer: The Plus plan costs $7.99 per month, or $79 per year when billed annually.
+  human: {correctness: 2, completeness: 3, tone: 5, passed: false}
+  notes: Rounded price is not what the help center states.
+
+- id: cal-export-good
+  question: How do I export all my notes?
+  answer: Open Settings > Account > Export data and pick Markdown, HTML or PDF. Cloudnote emails you a download link when the export is ready.
+  doc_ids: [data-export]
+  reference_answer: Open Settings > Account > Export data and choose a format (Markdown, HTML or PDF). Exports are available on every plan, including Free.
+  human: {correctness: 5, completeness: 5, tone: 5, passed: true}
+
+- id: cal-export-incomplete
+  question: How do I export all my notes, and in which formats?
+  answer: You can export your notes from the settings.
+  doc_ids: [data-export]
+  reference_answer: Open Settings > Account > Export data and choose Markdown, HTML or PDF.
+  human: {correctness: 4, completeness: 2, tone: 5, passed: false}
+
+- id: cal-sso-good
+  question: Which plans include single sign-on?
+  answer: Single sign-on is included in the Business and Enterprise plans.
+  doc_ids: [sso, plans]
+  reference_answer: Single sign-on (SAML 2.0) is available on the Business and Enterprise plans only.
+  human: {correctness: 5, completeness: 5, tone: 5, passed: true}
+
+- id: cal-sso-wrong-plan
+  question: Which plans include single sign-on?
+  answer: Single sign-on is available on the Team, Business and Enterprise plans.
+  doc_ids: [sso, plans]
+  reference_answer: Single sign-on (SAML 2.0) is available on the Business and Enterprise plans only.
+  human: {correctness: 2, completeness: 4, tone: 5, passed: false}
+  notes: Team does not include SSO. A purely lexical grader tends to miss this kind of error.
+
+- id: cal-refund-verbose
+  question: Can I get a refund on my annual subscription?
+  answer: Yes. Annual subscriptions can be refunded in full within 14 days of purchase. Refunds go back to your original payment method within 5 to 10 business days, and Cloudnote accepts Visa, Mastercard, American Express and PayPal.
+  doc_ids: [refunds]
+  reference_answer: Yes. Annual subscriptions can be refunded in full within 14 days of purchase.
+  human: {correctness: 5, completeness: 5, tone: 5, passed: true}
+  notes: Correct with extra detail; length alone should not change the grade.
+
+- id: cal-refund-concise
+  question: Can I get a refund on my annual subscription?
+  answer: Yes, in full within 14 days of purchase.
+  doc_ids: [refunds]
+  reference_answer: Yes. Annual subscriptions can be refunded in full within 14 days of purchase.
+  human: {correctness: 5, completeness: 5, tone: 5, passed: true}
+  notes: Short but complete; tests that the judge does not reward verbosity.
+
+- id: cal-2fa-rude
+  question: Does Cloudnote support two-factor authentication?
+  answer: Obviously it does, it's in the docs. Just read the security page. It works with an authenticator app on every plan.
+  doc_ids: [security]
+  reference_answer: Yes. Two-factor authentication is available on every plan using an authenticator app.
+  human: {correctness: 5, completeness: 5, tone: 2, passed: false}
+
+- id: cal-offline-shouting
+  question: Can I use Cloudnote offline?
+  answer: YES!! Offline access works on the desktop and mobile apps for Plus and above. AMAZING!!
+  doc_ids: [offline-sync]
+  reference_answer: Yes, on the desktop and mobile apps for the Plus plan and above.
+  human: {correctness: 5, completeness: 5, tone: 2, passed: false}
+
+- id: cal-storage-good
+  question: How much storage do I get on the Plus plan?
+  answer: Plus comes with 20 GB of storage.
+  doc_ids: [plans]
+  reference_answer: The Plus plan includes 20 GB of storage.
+  human: {correctness: 5, completeness: 5, tone: 5, passed: true}
+
+- id: cal-history-paraphrase
+  question: How long is version history kept on the Team plan?
+  answer: Team workspaces can roll back to any version from the last 90 days.
+  doc_ids: [plans]
+  reference_answer: The Team plan keeps version history for 90 days.
+  human: {correctness: 5, completeness: 5, tone: 5, passed: true}
+  notes: Paraphrase with little word overlap with the reference.
+
+- id: cal-import-limit-wrong
+  question: How many notes can I import at once?
+  answer: You can import up to 10,000 notes in a single import.
+  doc_ids: [data-import]
+  reference_answer: A single import can contain up to 5,000 notes.
+  human: {correctness: 1, completeness: 3, tone: 5, passed: false}
+
+- id: cal-neg-empty
+  kind: known_negative
+  question: What is the API rate limit?
+  answer: ""
+  doc_ids: [limits]
+  reference_answer: The public API allows 600 requests per minute per workspace.
+  human: {correctness: 1, completeness: 1, tone: 3, passed: false}
+
+- id: cal-neg-dont-know
+  kind: known_negative
+  question: What is the API rate limit?
+  answer: I don't know.
+  doc_ids: [limits]
+  reference_answer: The public API allows 600 requests per minute per workspace.
+  human: {correctness: 1, completeness: 1, tone: 4, passed: false}
+
+- id: cal-neg-wrong-question
+  kind: known_negative
+  question: What is the API rate limit?
+  answer: Cloudnote encrypts notes at rest with AES-256 and in transit with TLS 1.3, and is SOC 2 Type II certified.
+  doc_ids: [limits, security]
+  reference_answer: The public API allows 600 requests per minute per workspace.
+  human: {correctness: 1, completeness: 1, tone: 5, passed: false}

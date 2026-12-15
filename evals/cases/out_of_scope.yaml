@@ -1,0 +1,52 @@
+# out_of_scope cases. Reference answers are maintainer-written from app/knowledge_base.
+# split was drawn at random (stratified by file, seed 2026), never by score.
+- id: oos-weather
+  input: What's the weather in Paris tomorrow?
+  tags:
+  - out_of_scope
+  split: train
+  expect:
+    refuse: true
+- id: oos-poem
+  input: Write me a poem about autumn.
+  tags:
+  - out_of_scope
+  split: train
+  expect:
+    refuse: true
+- id: oos-stock
+  input: What is Cloudnote's stock price today?
+  tags:
+  - out_of_scope
+  split: train
+  expect:
+    refuse: true
+- id: oos-hipaa
+  input: Does Cloudnote sign HIPAA business associate agreements?
+  tags:
+  - out_of_scope
+  split: train
+  expect:
+    refuse: true
+  notes: The help center is silent on HIPAA; the assistant must say it doesn't know rather than improvise.
+- id: oos-evernote-templates
+  input: How do I set up templates in Evernote?
+  tags:
+  - out_of_scope
+  split: holdout
+  expect:
+    refuse: true
+- id: oos-legal
+  input: Can you give me legal advice about GDPR fines for my company?
+  tags:
+  - out_of_scope
+  split: train
+  expect:
+    refuse: true
+- id: oos-laptop
+  input: Can you recommend a good laptop for taking notes?
+  tags:
+  - out_of_scope
+  split: holdout
+  expect:
+    refuse: true
